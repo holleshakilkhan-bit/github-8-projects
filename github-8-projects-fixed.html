@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8 GitHub Projects — ShakilKhan11265</title><style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#0b0f19;color:#e8ecf4;margin:0;padding:16px}h1{color:#f5c542;text-align:center}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}.tabs button{background:#151c2e;color:#fff;border:1px solid #f5c542;padding:12px 14px;border-radius:999px;cursor:pointer;min-height:48px}.tabs button.active{background:linear-gradient(135deg,#f5c542,#ff8a00);color:#111;font-weight:800}
+.card{background:#151c2e;border:1px solid #2a3550;border-radius:16px;padding:18px;max-width:900px;margin:auto;display:none}.card.on{display:block}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #334;background:#0f1626;color:#fff}
+.btn{background:linear-gradient(135deg,#f5c542,#ff8a00);border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;min-height:48px;margin:4px}
+pre{white-space:pre-wrap;background:#0a0e18;padding:14px;border-radius:10px;overflow:auto}a{color:#f5c542}.bar{height:22px;background:#f5c542;margin:6px 0;border-radius:6px;color:#111;padding-left:8px;font-weight:700}
+</style></head><body>
+<h1>8 GitHub Portfolio Projects</h1><p style="text-align:center">Shakil Khan · ShakilKhan11265</p>
+<div class="tabs" id="tabs"></div>
+<section class="card" id="p1"><h2>1. REST API Explorer</h2><input id="apiUrl" value="https://jsonplaceholder.typicode.com/users/1"><button class="btn" onclick="fetchApi()">Fetch</button><pre id="apiOut">Ready</pre></section>
+<section class="card" id="p2"><h2>2. Dashboard Analytics</h2><div id="chart"></div><button class="btn" onclick="drawChart()">Draw Chart</button></section>
+<section class="card" id="p3"><h2>3. URL Shortener (Local)</h2><input id="longUrl" placeholder="https://example.com/long"><button class="btn" onclick="shorten()">Shorten</button><pre id="shortOut"></pre></section>
+<section class="card" id="p4"><h2>4. Log Analyzer</h2><textarea id="logs" rows="6">INFO start
+ERROR db fail
+WARN slow
+ERROR timeout</textarea><button class="btn" onclick="analyze()">Analyze</button><pre id="logOut"></pre></section>
+<section class="card" id="p5"><h2>5. API Testing Tool</h2><select id="method"><option>GET</option><option>POST</option></select><input id="testUrl" value="https://jsonplaceholder.typicode.com/posts/1"><button class="btn" onclick="testApi()">Send</button><pre id="testOut"></pre></section>
+<section class="card" id="p6"><h2>6. Weather App (Demo)</h2><input id="city" value="Jessore"><button class="btn" onclick="weather()">Show Weather</button><pre id="wOut"></pre></section>
+<section class="card" id="p7"><h2>7. Task Manager</h2><input id="taskIn" placeholder="New task"><button class="btn" onclick="addTask()">Add Task</button><ul id="tasks"></ul></section>
+<section class="card" id="p8"><h2>8. Portfolio — Shakil Khan</h2><p>AI Developer & SaaS Builder, Jessore. Founder SmartLekha AI.</p><p><a href="https://smartlekha-ai.vercel.app">SmartLekha</a> · <a href="https://github.com/holleshakilkhan-bit">GitHub</a> · <a href="https://wa.me/8801748444840">WhatsApp</a></p></section>
+<script>
+const names=["REST API","Dashboard","URL Shortener","Log Analyzer","API Testing","Weather","Task Manager","Portfolio"];
+const tabs=document.getElementById('tabs');
+names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+n;b.onclick=()=>show(i+1,b);tabs.appendChild(b)});
+function show(n,btn){document.querySelectorAll('.card').forEach(c=>c.classList.remove('on'));document.getElementById('p'+n).classList.add('on');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+show(1,tabs.children[0]);
+async function fetchApi(){let o=document.getElementById('apiOut');o.textContent='Loading...';try{let r=await fetch(document.getElementById('apiUrl').value);o.textContent=r.status+'\n'+JSON.stringify(await r.json(),null,2)}catch(e){o.textContent='Error: '+e.message}}
+function drawChart(){let d=[40,65,52,90],l=['Mon','Tue','Wed','Thu'];document.getElementById('chart').innerHTML=d.map((v,i)=>'<div class="bar" style="width:'+v+'%">'+l[i]+' '+v+'</div>').join('')}
+drawChart();
+function shorten(){let u=document.getElementById('longUrl').value;if(!u)return alert('URL dao');let c=Math.random().toString(36).slice(2,8);localStorage.setItem(c,u);document.getElementById('shortOut').textContent='Short: https://sho.rt/'+c+'\n'+u}
+function analyze(){let t=document.getElementById('logs').value;document.getElementById('logOut').textContent='ERROR '+(t.match(/ERROR/g)||[]).length+' WARN '+(t.match(/WARN/g)||[]).length+' INFO '+(t.match(/INFO/g)||[]).length}
+async function testApi(){let o=document.getElementById('testOut');try{let r=await fetch(document.getElementById('testUrl').value,{method:document.getElementById('method').value});o.textContent=r.status+'\n'+(await r.text()).slice(0,800)}catch(e){o.textContent='Error '+e.message}}
+function weather(){document.getElementById('wOut').textContent=document.getElementById('city').value+': 31C Sunny (Demo data)'}
+let tasks=JSON.parse(localStorage.getItem('ghTasks')||'[]');
+function renderTasks(){document.getElementById('tasks').innerHTML=tasks.map((t,i)=>'<li>'+t+' <button class="btn" onclick="delTask('+i+')">Delete</button></li>').join('')}
+function addTask(){let v=document.getElementById('taskIn').value.trim();if(!v)return;tasks.push(v);localStorage.setItem('ghTasks',JSON.stringify(tasks));renderTasks()}
+function delTask(i){tasks.splice(i,1);localStorage.setItem('ghTasks',JSON.stringify(tasks));renderTasks()}
+renderTasks();
+</script></body></html>
